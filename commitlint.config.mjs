@@ -1,1 +1,1 @@
-export { default } from "./commitlint.mjs";
+export { default } from "./packages/rules/commitlint.mjs";

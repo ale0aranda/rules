@@ -36,63 +36,63 @@ yarn add --dev @ale0aranda/rules
 
 ## Compatibility
 
-| Tool | Supported versions |
-| --- | --- |
-| Node.js | `>=22.13` |
-| Biome | `>=2.5.7 <3` |
-| Commitlint | `>=21 <22` |
-| Playwright | `>=1.63 <2` |
-| TypeScript | `>=5.7 <8` |
-| esbuild | `>=0.27 <1` |
-| tsup | `>=8.5.1 <9` |
-| unbuild | `>=3 <4` |
-| Vite | `>=8 <9` |
-| Vitest | `>=5 <6` |
-| `@vitejs/plugin-react` | `>=6 <7` |
+| Tool                   | Supported versions |
+| ---------------------- | ------------------ |
+| Node.js                | `>=22.13`          |
+| Biome                  | `>=2.5.7 <3`       |
+| Commitlint             | `>=21 <22`         |
+| Playwright             | `>=1.63 <2`        |
+| TypeScript             | `>=5.7 <8`         |
+| esbuild                | `>=0.27 <1`        |
+| tsup                   | `>=8.5.1 <9`       |
+| unbuild                | `>=3 <4`           |
+| Vite                   | `>=8 <9`           |
+| Vitest                 | `>=5 <6`           |
+| `@vitejs/plugin-react` | `>=6 <7`           |
 
 The package itself is published as ESM and uses pnpm for development.
 
 ## Presets
 
-| Export | Type | Use |
-| --- | --- | --- |
-| `biome` | JSON | Default Biome rules |
-| `biome/base` | JSON | Base Biome rules |
-| `biome/web` | JSON | Browser and framework projects |
-| `biome/node` | JSON | Node.js projects |
-| `biome/library` | JSON | Published libraries |
-| `biome/monorepo` | JSON | Monorepos |
-| `commitlint` | JS | Conventional Commit validation |
-| `lint-staged` | JS | Biome on staged files |
-| `renovate` | JSON | Renovate dependency automation |
-| `knip` | JSON | Dead code and dependency checks |
-| `typescript/base` | JSON | Shared strict TypeScript settings |
-| `typescript/web` | JSON | Web applications |
-| `typescript/node` | JSON | Node.js applications |
-| `typescript/library` | JSON | TypeScript libraries |
-| `vitest/base` | JS | Shared Vitest defaults |
-| `vitest/node` | JS | Node.js Vitest projects |
-| `vitest/web` | JS | Browser and web Vitest projects |
-| `playwright` | JS | Playwright E2E defaults |
-| `vite` | JS | Shared Vite defaults |
-| `vite/base` | JS | Base Vite configuration |
-| `vite/react` | JS | Vite with React |
-| `vite/library` | JS | Vite library builds |
-| `next` | JS | Shared Next.js defaults |
-| `next/base` | JS | Explicit Next.js base config |
-| `tsup` | JS | Shared tsup defaults |
-| `tsup/base` | JS | Base tsup configuration |
-| `tsup/cli` | JS | Executable CLI builds |
-| `tsup/library` | JS | Library builds with declarations |
-| `unbuild` | JS | Shared unbuild defaults |
-| `unbuild/base` | JS | Base unbuild configuration |
-| `unbuild/library` | JS | ESM library builds |
-| `esbuild` | JS | Shared esbuild defaults |
-| `esbuild/base` | JS | Base esbuild configuration |
-| `esbuild/node` | JS | Externalized Node.js builds |
-| `esbuild/cli` | JS | Bundled executable builds |
-| `esbuild/script` | JS | Script builds |
-| `package.json` | JSON | Package metadata |
+| Export               | Type | Use                               |
+| -------------------- | ---- | --------------------------------- |
+| `biome`              | JSON | Default Biome rules               |
+| `biome/base`         | JSON | Base Biome rules                  |
+| `biome/web`          | JSON | Browser and framework projects    |
+| `biome/node`         | JSON | Node.js projects                  |
+| `biome/library`      | JSON | Published libraries               |
+| `biome/monorepo`     | JSON | Monorepos                         |
+| `commitlint`         | JS   | Conventional Commit validation    |
+| `lint-staged`        | JS   | Biome on staged files             |
+| `renovate`           | JSON | Renovate dependency automation    |
+| `knip`               | JSON | Dead code and dependency checks   |
+| `typescript/base`    | JSON | Shared strict TypeScript settings |
+| `typescript/web`     | JSON | Web applications                  |
+| `typescript/node`    | JSON | Node.js applications              |
+| `typescript/library` | JSON | TypeScript libraries              |
+| `vitest/base`        | JS   | Shared Vitest defaults            |
+| `vitest/node`        | JS   | Node.js Vitest projects           |
+| `vitest/web`         | JS   | Browser and web Vitest projects   |
+| `playwright`         | JS   | Playwright E2E defaults           |
+| `vite`               | JS   | Shared Vite defaults              |
+| `vite/base`          | JS   | Base Vite configuration           |
+| `vite/react`         | JS   | Vite with React                   |
+| `vite/library`       | JS   | Vite library builds               |
+| `next`               | JS   | Shared Next.js defaults           |
+| `next/base`          | JS   | Explicit Next.js base config      |
+| `tsup`               | JS   | Shared tsup defaults              |
+| `tsup/base`          | JS   | Base tsup configuration           |
+| `tsup/cli`           | JS   | Executable CLI builds             |
+| `tsup/library`       | JS   | Library builds with declarations  |
+| `unbuild`            | JS   | Shared unbuild defaults           |
+| `unbuild/base`       | JS   | Base unbuild configuration        |
+| `unbuild/library`    | JS   | ESM library builds                |
+| `esbuild`            | JS   | Shared esbuild defaults           |
+| `esbuild/base`       | JS   | Base esbuild configuration        |
+| `esbuild/node`       | JS   | Externalized Node.js builds       |
+| `esbuild/cli`        | JS   | Bundled executable builds         |
+| `esbuild/script`     | JS   | Script builds                     |
+| `package.json`       | JSON | Package metadata                  |
 
 ## Quick setup
 
@@ -102,7 +102,7 @@ Create `biome.json`:
 
 ```json
 {
-  "extends": ["@ale0aranda/rules/biome"]
+	"extends": ["@ale0aranda/rules/biome"]
 }
 ```
 
@@ -110,7 +110,7 @@ Choose a specialized preset when needed:
 
 ```json
 {
-  "extends": ["@ale0aranda/rules/biome/web"]
+	"extends": ["@ale0aranda/rules/biome/web"]
 }
 ```
 
@@ -120,8 +120,8 @@ Create `tsconfig.json`:
 
 ```json
 {
-  "extends": "@ale0aranda/rules/typescript/node",
-  "include": ["src", "scripts"]
+	"extends": "@ale0aranda/rules/typescript/node",
+	"include": ["src", "scripts"]
 }
 ```
 
@@ -162,7 +162,7 @@ import { mergeConfig } from "vitest/config";
 import baseConfig from "@ale0aranda/rules/vitest/base";
 
 export default mergeConfig(baseConfig, {
-  test: { include: ["src/**/*.test.ts"] },
+	test: { include: ["src/**/*.test.ts"] },
 });
 ```
 
@@ -177,13 +177,13 @@ Create `playwright.config.mjs`:
 import createPlaywrightConfig from "@ale0aranda/rules/playwright";
 
 export default createPlaywrightConfig({
-  use: {
-    baseURL: "http://localhost:3000",
-  },
-  webServer: {
-    command: "pnpm dev",
-    url: "http://localhost:3000",
-  },
+	use: {
+		baseURL: "http://localhost:3000",
+	},
+	webServer: {
+		command: "pnpm dev",
+		url: "http://localhost:3000",
+	},
 });
 ```
 
@@ -210,7 +210,7 @@ Create `next.config.mjs`:
 import { defineNextConfig } from "@ale0aranda/rules/next";
 
 export default defineNextConfig({
-  reactStrictMode: true,
+	reactStrictMode: true,
 });
 ```
 
@@ -225,7 +225,7 @@ Every JavaScript build preset exposes a typed helper and a default config:
 import { defineTsupLibraryConfig } from "@ale0aranda/rules/tsup/library";
 
 export default defineTsupLibraryConfig({
-  entry: ["src/index.ts"],
+	entry: ["src/index.ts"],
 });
 ```
 
@@ -244,8 +244,8 @@ Create `renovate.json`:
 
 ```json
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>ale0aranda/rules"]
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["github>ale0aranda/rules"]
 }
 ```
 
@@ -257,7 +257,7 @@ To consume a fixed GitHub revision:
 
 ```json
 {
-  "extends": ["github>ale0aranda/rules#v0.6.4"]
+	"extends": ["github>ale0aranda/rules#v0.6.4"]
 }
 ```
 

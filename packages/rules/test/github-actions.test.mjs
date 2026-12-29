@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const workflow = await readFile(
-	new URL("../.github/workflows/reusable-check.yml", import.meta.url),
+	new URL("../../../.github/workflows/reusable-check.yml", import.meta.url),
 	"utf8",
 );
 

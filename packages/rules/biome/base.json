@@ -55,18 +55,8 @@
 				"noExplicitAny": "error"
 			},
 			"nursery": {
-				"noTailwindArbitraryValue": {
-					"level": "error",
-					"options": {
-						"functions": ["cn", "clsx"]
-					}
-				},
-				"useSortedClasses": {
-					"level": "warn",
-					"options": {
-						"functions": ["cn", "clsx"]
-					}
-				}
+				"noTailwindArbitraryValue": "error",
+				"useTailwindSortedClasses": "warn"
 			}
 		}
 	},
