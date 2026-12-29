@@ -6,7 +6,7 @@ const [preset, repositoryConfig] = await Promise.all([
 	readFile(new URL("../default.json", import.meta.url), "utf8").then(
 		JSON.parse,
 	),
-	readFile(new URL("../renovate.json", import.meta.url), "utf8").then(
+	readFile(new URL("../../../renovate.json", import.meta.url), "utf8").then(
 		JSON.parse,
 	),
 ]);

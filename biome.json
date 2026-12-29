@@ -1,12 +1,12 @@
 {
-	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-	"extends": ["./biome/library.json"],
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+	"extends": ["./packages/rules/biome/library.json"],
 	"files": {
-		"includes": ["**", "!!types"]
+		"includes": ["**", "!!packages/rules/types"]
 	},
 	"overrides": [
 		{
-			"includes": ["scripts/**/*.mjs"],
+			"includes": ["packages/rules/scripts/**/*.mjs"],
 			"linter": {
 				"rules": {
 					"suspicious": {

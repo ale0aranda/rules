@@ -9,7 +9,7 @@ const biomePattern =
 test("runs Biome on supported staged files", () => {
 	assert.equal(
 		config[biomePattern],
-		"biome check --write --no-errors-on-unmatched",
+		"pnpm --filter @ale0aranda/rules exec biome check --write --no-errors-on-unmatched",
 	);
 });
 

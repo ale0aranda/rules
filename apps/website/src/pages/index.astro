@@ -1,0 +1,451 @@
+---
+import CodeBlock from "../components/CodeBlock.astro";
+import Icon from "../components/Icon.astro";
+import DocsLayout from "../layouts/DocsLayout.astro";
+
+const repository = "https://github.com/ale0aranda/rules";
+
+const biomeConfig = [
+	"{",
+	'\t"extends": ["@ale0aranda/rules/biome"]',
+	"}",
+].join("\n");
+
+const typescriptConfig = [
+	"{",
+	'\t"extends": "@ale0aranda/rules/typescript/node",',
+	'\t"include": ["src", "scripts"]',
+	"}",
+].join("\n");
+
+const vitestConfig = [
+	'import { mergeConfig } from "vitest/config";',
+	'import baseConfig from "@ale0aranda/rules/vitest/base";',
+	"",
+	"export default mergeConfig(baseConfig, {",
+	'\ttest: { include: ["src/**/*.test.ts"] },',
+	"});",
+].join("\n");
+
+const playwrightConfig = [
+	'import createPlaywrightConfig from "@ale0aranda/rules/playwright";',
+	"",
+	"export default createPlaywrightConfig({",
+	"\tuse: { baseURL: \"http://localhost:3000\" },",
+	"});",
+].join("\n");
+
+const viteConfig = [
+	'import { defineViteReactConfig } from "@ale0aranda/rules/vite/react";',
+	"",
+	"export default defineViteReactConfig();",
+].join("\n");
+
+const renovateConfig = [
+	"{",
+	'\t"$schema": "https://docs.renovatebot.com/renovate-schema.json",',
+	'\t"extends": ["github>ale0aranda/rules"]',
+	"}",
+].join("\n");
+
+const tsupConfig = [
+	'import { defineTsupLibraryConfig } from "@ale0aranda/rules/tsup/library";',
+	"",
+	"export default defineTsupLibraryConfig({",
+	'\tentry: ["src/index.ts"],',
+	"});",
+].join("\n");
+---
+
+<DocsLayout>
+  <header>
+    <h1 class="mb-3 text-3xl leading-tight font-semibold tracking-tight">
+      @ale0aranda/rules
+    </h1>
+
+    <p class="mb-2 text-base text-slate-500 dark:text-slate-400">
+      Shared, opinionated development presets for modern TypeScript and
+      JavaScript projects.
+    </p>
+
+    <p class="text-slate-500 dark:text-slate-400">
+      One package for formatting, linting, testing, builds, type checking,
+      dependency maintenance, and release quality.
+    </p>
+
+    <CodeBlock class="mt-6" code="pnpm add -D @ale0aranda/rules" />
+
+    <p class="mt-6 mb-3 text-slate-500 dark:text-slate-400">
+      ESM package · Node.js 22.13+ · MIT license
+    </p>
+
+    <a
+      class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-colors duration-150 hover:border-slate-400 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 motion-reduce:transition-none dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
+      href={repository}
+    >
+      <span
+        class="flex min-w-0 items-center gap-2 text-xs font-medium sm:gap-3 sm:text-sm"
+      >
+        <Icon name="github" class="size-6 shrink-0" />
+        <span class="wrap-anywhere">ale0aranda/rules</span>
+      </span>
+
+      <Icon
+        name="arrow"
+        class="size-5 shrink-0 text-slate-500 dark:text-slate-400"
+      />
+    </a>
+  </header>
+
+  <section class="mt-10" aria-labelledby="getting-started">
+    <h2
+      id="getting-started"
+      class="mb-4 flex items-center gap-3 text-xl font-semibold tracking-tight"
+    >
+      <Icon
+        name="book"
+        class="size-6 shrink-0 text-blue-500 dark:text-blue-400"
+      />
+      Getting started
+    </h2>
+
+    <p class="text-slate-500 dark:text-slate-400">
+      Use{" "}
+      <strong class="font-medium text-slate-900 dark:text-slate-100">
+        Node.js 22.13 or later
+      </strong>. Install the package as a development dependency, then add the
+      tools required by the presets you choose.
+    </p>
+
+    <p class="mt-3 text-slate-500 dark:text-slate-400">
+      The package provides reusable configuration; it does not bundle Biome,
+      TypeScript, or the build and test tools. Keep their versions managed by
+      your project.
+    </p>
+
+    <CodeBlock code="pnpm add -D @ale0aranda/rules @biomejs/biome typescript" />
+
+    <section class="mt-8" aria-labelledby="authentication">
+      <h3 id="authentication" class="mb-2 text-lg font-semibold tracking-tight">
+        Install what you use
+      </h3>
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Add only the tools needed by your project. For example, Biome and
+        TypeScript can be installed alongside the shared presets; install
+        Commitlint, Playwright, Vite, or a build tool when you configure them.
+      </p>
+
+      <CodeBlock code="pnpm add -D @commitlint/cli @playwright/test @vitejs/plugin-react vite vitest" />
+
+      <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+        npm and Yarn are also supported. Use npm install --save-dev or yarn add
+        --dev instead of pnpm add -D if that matches your project.
+      </p>
+    </section>
+
+    <section class="mt-8" aria-labelledby="first-wall">
+      <h3 id="first-wall" class="mb-2 text-lg font-semibold tracking-tight">
+        Configure Biome
+      </h3>
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Extend the default preset from your biome.json. It supplies shared
+        formatting and lint rules; switch to a specialized export when your
+        project needs web, Node.js, library, or monorepo settings.
+      </p>
+
+      <CodeBlock code={biomeConfig} />
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Use @ale0aranda/rules/biome/web, biome/node, biome/library, or
+        biome/monorepo in extends for a project-specific preset. Local Biome
+        settings can still be added alongside it.
+      </p>
+
+      <p
+        class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400"
+      >
+        The base preset is a good starting point; choose a target that reflects
+        how your package is built and consumed.
+      </p>
+    </section>
+
+    <section class="mt-8" aria-labelledby="community">
+      <h3 id="community" class="mb-2 text-lg font-semibold tracking-tight">
+        TypeScript targets
+      </h3>
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Extend tsconfig.json with the matching preset to share strict compiler
+        options without copying a long set of flags between projects.
+      </p>
+
+      <p class="mt-3 text-slate-500 dark:text-slate-400">
+        Available targets are base, web, node, and library. The following
+        example uses the Node.js preset and includes source and script files in
+        the TypeScript project.
+      </p>
+
+      <CodeBlock code={typescriptConfig} />
+    </section>
+
+    <section class="mt-8" aria-labelledby="testing">
+      <h3 id="testing" class="mb-2 text-lg font-semibold tracking-tight">
+        Test with Vitest and Playwright
+      </h3>
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Vitest provides base, Node.js, and web presets. The shared base resets
+        and restores mocks and sets V8 coverage thresholds to 80 percent.
+      </p>
+
+      <CodeBlock code={vitestConfig} />
+
+      <p class="text-slate-500 dark:text-slate-400">
+        For end-to-end tests, the Playwright helper configures parallel runs, CI
+        retries, HTML reports, and traces on the first retry. Put E2E tests in
+        the tests directory by default.
+      </p>
+
+      <CodeBlock code={playwrightConfig} />
+    </section>
+
+    <section class="mt-8" aria-labelledby="customization">
+      <h3 id="customization" class="mb-2 text-lg font-semibold tracking-tight">
+        Build presets
+      </h3>
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Vite, Next.js, tsup, unbuild, and esbuild exports provide ready-to-use
+        configuration helpers for common application, library, and CLI builds.
+      </p>
+
+      <p class="mt-3 text-slate-500 dark:text-slate-400">
+        For example, the Vite React helper sets shared defaults and still lets
+        you pass project-specific options.
+      </p>
+
+      <CodeBlock code={viteConfig} />
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Build-tool helpers accept optional configuration and preserve local
+        overrides. Select a specialized export such as tsup/library when you
+        want a preset tailored to a package format.
+      </p>
+
+      <CodeBlock code={tsupConfig} />
+    </section>
+
+    <section class="mt-8" aria-labelledby="publishing">
+      <h3 id="publishing" class="mb-2 text-lg font-semibold tracking-tight">
+        Maintain dependencies and quality
+      </h3>
+
+      <p class="text-slate-500 dark:text-slate-400">
+        The Renovate preset checks for updates weekly, groups non-major changes,
+        waits three days after release, and requires approval for major updates.
+        Extend it from your renovate.json; pin a Git revision to lock its
+        configuration.
+      </p>
+
+      <CodeBlock code={renovateConfig} />
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Run the workspace checks before publishing. The root command validates
+        the package and checks the Astro documentation site.
+      </p>
+
+      <CodeBlock code="pnpm check" />
+
+      <p class="text-slate-500 dark:text-slate-400">
+        Copy-ready configuration files for the main presets are available in
+        the repository examples directory.
+      </p>
+
+      <a
+        class="mt-2 -ml-1 inline-flex items-center gap-1 rounded-md px-1 py-1 text-xs text-blue-600 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 motion-reduce:transition-none dark:text-blue-400 dark:hover:bg-blue-950"
+        href={`${repository}/tree/main/packages/rules/examples`}
+      >
+        Browse preset examples
+        <Icon name="arrow" class="size-4" />
+      </a>
+    </section>
+  </section>
+
+  <section class="mt-10" aria-labelledby="examples">
+    <h2
+      id="examples"
+      class="mb-4 flex items-center gap-3 text-xl font-semibold tracking-tight"
+    >
+      <Icon
+        name="users"
+        class="size-6 shrink-0 text-blue-500 dark:text-blue-400"
+      />
+      Preset families
+    </h2>
+
+    <p class="mb-4 text-slate-500 dark:text-slate-400">
+      Choose focused defaults for code quality, testing, builds, and dependency
+      updates; add local overrides where your project needs them.
+    </p>
+
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+      <figure
+        class="overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:p-4 dark:border-zinc-800 dark:bg-zinc-900"
+      >
+        <div
+          class="grid h-24 content-center gap-2 overflow-hidden rounded-lg bg-slate-100 p-3 sm:h-28 dark:bg-zinc-800"
+          aria-label="Quality and testing presets"
+        >
+          <p
+            class="text-[10px] font-semibold tracking-widest text-slate-500 uppercase dark:text-slate-400"
+          >
+            Quality & testing
+          </p>
+          <div class="flex flex-wrap gap-1.5" aria-hidden="true">
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">Biome</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">TypeScript</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">Vitest</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">Playwright</span>
+          </div>
+        </div>
+
+        <figcaption class="pt-3">
+          <h3 class="mb-1 text-sm font-semibold">Project quality</h3>
+
+          <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            Add Commitlint and lint-staged for commit checks; use Vitest for
+            unit tests and Playwright for browser-level E2E tests.
+          </p>
+        </figcaption>
+      </figure>
+
+      <figure
+        class="overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:p-4 dark:border-zinc-800 dark:bg-zinc-900"
+      >
+        <div
+          class="grid h-24 content-center gap-2 overflow-hidden rounded-lg bg-slate-100 p-3 sm:h-28 dark:bg-zinc-800"
+          aria-label="Build and maintenance presets"
+        >
+          <p
+            class="text-[10px] font-semibold tracking-widest text-slate-500 uppercase dark:text-slate-400"
+          >
+            Build & maintenance
+          </p>
+          <div class="flex flex-wrap gap-1.5" aria-hidden="true">
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">Vite</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">Next.js</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">tsup</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">unbuild</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">esbuild</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900">Renovate</span>
+          </div>
+        </div>
+
+        <figcaption class="pt-3">
+          <h3 class="mb-1 text-sm font-semibold">Build & maintenance</h3>
+
+          <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            Pick a helper for your app, library, or CLI build, then use Renovate
+            to keep dependencies current with controlled updates.
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mt-8" aria-labelledby="help">
+    <h2 id="help" class="mb-2 text-lg font-semibold tracking-tight">
+      Reference and support
+    </h2>
+
+    <p class="text-slate-500 dark:text-slate-400">
+      Read the README for the complete preset list, compatibility ranges, and
+      copy-ready setup files. Run the workspace check before opening a change.
+    </p>
+
+    <CodeBlock code="pnpm check" />
+
+    <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        class="-ml-1 inline-flex items-center gap-1 rounded-md px-1 py-1 text-xs text-blue-600 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 motion-reduce:transition-none dark:text-blue-400 dark:hover:bg-blue-950"
+        href={`${repository}/blob/main/packages/rules/README.md`}
+      >
+        Read the full README
+        <Icon name="arrow" class="size-4" />
+      </a>
+
+      <a
+        class="-ml-1 inline-flex items-center gap-1 rounded-md px-1 py-1 text-xs text-blue-600 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 motion-reduce:transition-none dark:text-blue-400 dark:hover:bg-blue-950"
+        href={`${repository}/issues`}
+      >
+        Report an issue
+        <Icon name="arrow" class="size-4" />
+      </a>
+    </div>
+  </section>
+
+  <footer class="mt-10 flex flex-col items-center gap-3">
+    <p class="text-xs text-slate-500 dark:text-slate-400">Open source · MIT</p>
+
+    <div
+      class="flex gap-1 rounded-full border border-slate-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900"
+      role="group"
+      aria-label="Page theme"
+    >
+      <button
+        class="grid h-7 w-8 cursor-pointer touch-manipulation place-items-center rounded-full border-0 bg-transparent text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 aria-pressed:bg-blue-50 aria-pressed:text-blue-600 dark:text-slate-400 dark:aria-pressed:bg-blue-950 dark:aria-pressed:text-blue-400"
+        type="button"
+        data-set-theme="light"
+        aria-label="Use light theme"
+        aria-pressed="true"
+      >
+        <Icon name="sun" class="size-4" />
+      </button>
+
+      <button
+        class="grid h-7 w-8 cursor-pointer touch-manipulation place-items-center rounded-full border-0 bg-transparent text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 aria-pressed:bg-blue-50 aria-pressed:text-blue-600 dark:text-slate-400 dark:aria-pressed:bg-blue-950 dark:aria-pressed:text-blue-400"
+        type="button"
+        data-set-theme="dark"
+        aria-label="Use dark theme"
+        aria-pressed="false"
+      >
+        <Icon name="moon" class="size-4" />
+      </button>
+    </div>
+  </footer>
+</DocsLayout>
+
+<script>
+  const themeButtons =
+    document.querySelectorAll<HTMLButtonElement>("[data-set-theme]");
+
+  function updateButtons(theme: string) {
+    themeButtons.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.setTheme === theme),
+      );
+    });
+  }
+
+  updateButtons(document.documentElement.dataset.theme ?? "light");
+
+  themeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const theme = button.dataset.setTheme;
+
+      if (theme !== "light" && theme !== "dark") return;
+
+      document.documentElement.dataset.theme = theme;
+      updateButtons(theme);
+
+      try {
+        localStorage.setItem("community-wall-theme", theme);
+      } catch {
+        // The theme still works when storage is unavailable.
+      }
+    });
+  });
+</script>

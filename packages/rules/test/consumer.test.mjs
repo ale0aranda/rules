@@ -50,6 +50,9 @@ test("installs and loads the published package", async () => {
 				name: "rules-consumer-test",
 				private: true,
 				type: "module",
+				devDependencies: {
+					typescript: "^5.9.3",
+				},
 			}),
 		);
 
